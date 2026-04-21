@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Prediction</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f4f4f4;
+        }
+        .container {
+            max-width: 600px;
+            margin: auto;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            font-size: 16px;
+        }
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            font-size: 14px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .results {
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f9f9f9;
+            border-radius: 4px;
+        }
+        .results h3 {
+            margin: 0 0 10px;
+        }
+        .results p {
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Traffic Prediction</h1>
+
+        <form id="traffic-form">
+            <div class="form-group">
+                <label for="traffic_values">Enter traffic values (32 values as a comma-separated list):</label>
+                <input type="text" id="traffic_values" name="traffic_values" placeholder="e.g., 1,2,3,...,32">
+            </div>
+            <button type="submit">Predict Traffic</button>
+        </form>
+
+        <div id="results" class="results" style="display:none;">
+            <h3>Predicted Traffic:</h3>
+            <p><strong>Junction 1:</strong> <span id="j1-result"></span></p>
+            <p><strong>Junction 2:</strong> <span id="j2-result"></span></p>
+            <p><strong>Junction 3:</strong> <span id="j3-result"></span></p>
+            <p><strong>Junction 4:</strong> <span id="j4-result"></span></p>
+        </div>
+    </div>
+
+    <script>
+        // Function to handle form submission and API request
+        document.getElementById('traffic-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const trafficValues = document.getElementById('traffic_values').value.trim();
+
+            if (trafficValues === "") {
+                alert("Please enter traffic values.");
+                return;
+            }
+
+            // Parse input into a list of numbers
+            const inputValues = trafficValues.split(',').map(value => parseFloat(value.trim()));
+
+            // Validate input length (should be 32 values)
+            if (inputValues.length !== 32) {
+                alert("Please enter exactly 32 traffic values.");
+                return;
+            }
+
+            // Send the traffic values to the backend API
+            fetch('/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ traffic_values: inputValues })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert("Error: " + data.error);
+                } else {
+                    // Display the predicted traffic for each junction
+                    document.getElementById('j1-result').textContent = data.j1 || 'N/A';
+                    document.getElementById('j2-result').textContent = data.j2 || 'N/A';
+                    document.getElementById('j3-result').textContent = data.j3 || 'N/A';
+                    document.getElementById('j4-result').textContent = data.j4 || 'N/A';
+
+                    // Show the results section
+                    document.getElementById('results').style.display = 'block';
+                }
+            })
+            .catch(error => {
+                alert("An error occurred: " + error.message);
+            });
+        });
+    </script>
+
+</body>
+</html>

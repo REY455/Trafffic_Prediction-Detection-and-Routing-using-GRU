@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Prediction</title>
+    <style>
+        /* Add your CSS styles here */
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Traffic Prediction</h1>
+
+        <form id="traffic-form">
+            <div class="form-group">
+                <label for="date">Enter Date:</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+            <div class="form-group">
+                <label for="time">Enter Time:</label>
+                <input type="time" id="time" name="time" required>
+            </div>
+            <button type="submit">Predict Traffic</button>
+        </form>
+
+        <div id="results" class="results" style="display:none;">
+            <h3>Predicted Traffic:</h3>
+            <ul>
+                <li><strong>Junction 1:</strong> <span id="j1-result"></span> vehicles</li>
+                <li><strong>Junction 2:</strong> <span id="j2-result"></span> vehicles</li>
+                <li><strong>Junction 3:</strong> <span id="j3-result"></span> vehicles</li>
+                <li><strong>Junction 4:</strong> <span id="j4-result"></span> vehicles</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('traffic-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+
+            fetch('/predict', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ date: date, time: time })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    alert("Error: " + data.error);
+                } else {
+                    document.getElementById('j1-result').textContent = data.j1;
+                    document.getElementById('j2-result').textContent = data.j2;
+                    document.getElementById('j3-result').textContent = data.j3;
+                    document.getElementById('j4-result').textContent = data.j4;
+                    document.getElementById('results').style.display = 'block';
+                }
+            })
+            .catch(error => {
+                alert("An error occurred: " + error.message);
+            });
+        });
+    </script>
+
+</body>
+</html>

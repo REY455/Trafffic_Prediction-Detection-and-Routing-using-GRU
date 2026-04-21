@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Processor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h2>Upload CSV & Generate New CSV</h2>
+        <form method="POST" enctype="multipart/form-data">
+            <input type="file" name="csv_file" accept=".csv" required>
+            <br><br>
+            <label for="datetime_input">Start DateTime (YYYY-MM-DDTHH:mm):</label>
+            <input type="datetime-local" id="datetime_input" name="datetime_input" value="2023-01-01T00:00" required>
+            <br><br>
+            <label for="junction_select">Select Junction:</label>
+            <select id="junction_select" name="junction_select" required>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+            </select>
+            <br><br>
+            <button type="submit">Process & Download CSV</button>
+        </form>
+    </div>
+</body>
+</html>

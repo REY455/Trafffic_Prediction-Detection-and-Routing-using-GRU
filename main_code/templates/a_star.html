@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Traffic Prediction Routing</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.0-alpha1/css/bootstrap.min.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            margin-top: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .route-info {
+            margin-top: 30px;
+        }
+        .route-info h4 {
+            margin-bottom: 10px;
+        }
+        .route-info ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .route-info li {
+            margin-bottom: 10px;
+        }
+        #graph-container {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 class="text-center">Traffic Prediction Routing System</h1>
+    <form id="route-form">
+        <div class="form-group">
+            <label for="source">Source</label>
+            <select id="source" class="form-control">
+                <option value="home">Home</option>
+                <option value="college">College</option>
+                <option value="bus_stand">Bus Stand</option>
+                <option value="hospital">Hospital</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="destination">Destination</label>
+            <select id="destination" class="form-control">
+                <option value="home">Home</option>
+                <option value="college">College</option>
+                <option value="bus_stand">Bus Stand</option>
+                <option value="hospital">Hospital</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label for="date">Date (YYYY-MM-DD)</label>
+            <input type="date" id="date" class="form-control">
+        </div>
+        <div class="form-group">
+            <label for="time">Time (HH:MM)</label>
+            <input type="time" id="time" class="form-control">
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Get Route</button>
+    </form>
+
+    <div id="result" class="route-info"></div>
+    <div id="graph-container" class="text-center">
+        <h3>Graph Showing Optimal Route</h3>
+        <img id="graph-image" src="" alt="Route Graph" class="img-fluid" style="display:none;">
+    </div>
+</div>
+
+<script>
+    document.getElementById('route-form').addEventListener('submit', function (e) {
+        e.preventDefault();
+
+        const source = document.getElementById('source').value;
+        const destination = document.getElementById('destination').value;
+        const date = document.getElementById('date').value;
+        const time = document.getElementById('time').value;
+
+        if (!source || !destination || !date || !time) {
+            alert("Please fill in all fields.");
+            return;
+        }
+
+        const requestData = {
+            source: source,
+            destination: destination,
+            date: date,
+            time: time
+        };
+
+        fetch('/route', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(requestData)
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.error) {
+                alert(data.error);
+                return;
+            }
+
+            const routes = data.routes;
+            const graphImage = data.graph_image;
+
+            let resultHtml = "<h4>Optimal Routes:</h4>";
+            routes.forEach(route => {
+                resultHtml += `
+                    <div>
+                        <h5>${route.Route}</h5>
+                        <p><strong>Path:</strong> ${route.Path}</p>
+                        <p><strong>Total Distance:</strong> ${route['Total Distance']}</p>
+                        <ul>
+                            ${route.Traffic.map(detail => `<li>${detail}</li>`).join('')}
+                        </ul>
+                    </div>
+                    <hr>
+                `;
+            });
+
+            document.getElementById('result').innerHTML = resultHtml;
+
+            // Display the graph
+            const graphImageElement = document.getElementById('graph-image');
+            graphImageElement.src = graphImage;
+            graphImageElement.style.display = 'block';
+        })
+        .catch(error => {
+            console.error('Error fetching data:', error);
+            alert('There was an error fetching the route data.');
+        });
+    });
+</script>
+
+</body>
+</html>

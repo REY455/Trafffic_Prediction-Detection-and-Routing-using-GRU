@@ -1,0 +1,38 @@
+ <html>
+ <head>
+     <title>Vehicle Routing</title>
+ </head>
+ <body>
+    <h1>Vehicle Routing Application</h1>
+     <form method="POST">
+         <label>Source:</label>
+         <select name="source" required>
+             {% for location in locations %}
+                 <option value="{{ location }}">{{ location.capitalize() }}</option>
+             {% endfor %}
+         </select><br>
+
+         <label>Destination:</label>
+         <select name="destination" required>
+             {% for location in locations %}
+                <option value="{{ location }}">{{ location.capitalize() }}</option>
+             {% endfor %}
+         </select><br><br>
+
+<!--        <h2>Junction Traffic Data</h2>-->
+<!--         {% for junction, neighbors in graph.items() %}-->
+<!--             {% for neighbor, traffic in neighbors.items() %}-->
+<!--                 <label>{{ junction }} to {{ neighbor }} (Distance: {{ traffic }} km):</label>-->
+<!--                 <input type="number" name="{{ junction }}_{{ neighbor }}" value="{{ traffic }}" required><br>-->
+<!--             {% endfor %}-->
+<!--        {% endfor %}-->
+<!--         <br>-->
+         <button type="submit">Find Best Route</button>
+     </form>
+
+     {% if best_route %}
+         <h2>Best Route: {{ best_route }}</h2>
+         <h3>Total Distance: {{ total_traffic }} km</h3>
+     {% endif %}
+ </body>
+ </html>

@@ -1,0 +1,131 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    text-align: center;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 400px;
+    width: 100%;
+}
+
+h1 {
+    color: #333333;
+    margin-bottom: 20px;
+}
+
+label {
+    font-size: 14px;
+    color: #555555;
+}/* static/style.css */
+
+/* Global Styles */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f9f9f9; /* Light Gray Background */
+}
+
+h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #007bff; /* Blue for Highlight */
+}
+
+/* Form Styles */
+
+form {
+    max-width: 400px; /* Limit form width for better focus */
+    margin: auto; /* Center the form */
+    padding: 20px;
+    background: white; /* White background for form */
+    border: 1px solid #ddd; /* Light gray border */
+    border-radius: 5px; /* Slightly rounded corners */
+    box-shadow: 0 0 10px rgba(0,0,0,0.1); /* Soft shadow */
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #666; /* Slightly darker gray for labels */
+}
+
+input[type="file"] {
+    margin-bottom: 15px;
+    padding: 5px;
+    border: 1px solid #ccc; /* Light border for inputs */
+    border-radius: 3px;
+}
+
+button[type="submit"] {
+    background-color: #007bff; /* Blue for submit button */
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    width: 100%;
+}
+
+button[type="submit"]:hover {
+    background-color: #0056b3; /* Darker blue on hover */
+}
+
+/* Responsive Adjustment */
+
+@media (max-width: 425px) {
+    form {
+        margin: 20px auto; /* More margin on small screens */
+        padding: 15px;
+    }
+    button[type="submit"], input[type="file"] {
+        padding: 8px; /* Slightly less padding on small screens */
+    }
+}
+
+
+input[type="file"] {
+    margin: 10px 0;
+    font-size: 14px;
+    padding: 5px;
+}
+
+.form-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.btn {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.btn:hover {
+    background-color: #45a049;
+}

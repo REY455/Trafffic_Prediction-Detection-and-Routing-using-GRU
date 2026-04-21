@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Planner</title>
+    <style>
+        body { font-family: Arial, sans-serif; }
+        #routeResults { margin-top: 2rem; }
+        .route { margin-bottom: 1rem; padding: 1rem; border: 1px solid #ddd; }
+    </style>
+</head>
+<body>
+    <h1>Route Planner</h1>
+    <form id="routeForm">
+        <label for="source">Source:</label>
+        <select id="source" required>
+            <option value="college">College</option>
+            <option value="bus_stand">Bus Stand</option>
+            <option value="home">Home</option>
+            <option value="hospital">Hospital</option>
+        </select><br><br>
+
+        <label for="destination">Destination:</label>
+        <select id="destination" required>
+            <option value="college">College</option>
+            <option value="bus_stand">Bus Stand</option>
+            <option value="home">Home</option>
+            <option value="hospital">Hospital</option>
+        </select><br><br>
+
+        <label for="date">Date:</label>
+        <input type="date" id="date" required><br><br>
+
+        <label for="time">Time:</label>
+        <input type="time" id="time" required><br><br>
+
+        <button type="submit">Get Route</button>
+    </form>
+
+    <div id="routeResults"></div>
+
+    <!-- Map Section -->
+    <div id="mapResults" style="margin-top: 2rem; width: 100%; height: 500px;"></div>
+
+    <script>
+        document.getElementById('routeForm').addEventListener('submit', async function (e) {
+            e.preventDefault();
+            const source = document.getElementById('source').value;
+            const destination = document.getElementById('destination').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+
+            // Fetch route details from server
+            const response = await fetch('/route', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({ source, destination, date, time })
+            });
+
+            const result = await response.json();
+            const routeResults = document.getElementById('routeResults');
+            routeResults.innerHTML = '';
+            const mapResults = document.getElementById('mapResults');
+            mapResults.innerHTML = '';
+
+            if (result.error) {
+                routeResults.innerHTML = `<p style="color: red;">Error: ${result.error}</p>`;
+                return;
+            }
+
+            result.routes.forEach((route, index) => {
+                const routeDiv = document.createElement('div');
+                routeDiv.classList.add('route');
+                let routeHTML = `<h2>Route ${index + 1}</h2>`;
+                routeHTML += `<p>Path: ${route.path.join(' -> ')}</p>`;
+                routeHTML += `<p>Total Distance: ${route.total_distance} km</p>`;
+                routeHTML += `<h3>Traffic:</h3><ul>`;
+                for (let i = 0; i < route.path.length - 1; i++) {
+                    const from = route.path[i];
+                    const to = route.path[i + 1];
+                    const junctionData = route.junctions.find(j => j.junction === to);
+                    if (junctionData) {
+                        routeHTML += `<li>${from} -> ${to}: Vehicles: ${junctionData.vehicles}, Distance: ${junctionData.distance} km</li>`;
+                    }
+                }
+                routeHTML += `</ul>`;
+                routeDiv.innerHTML = routeHTML;
+                routeResults.appendChild(routeDiv);
+            });
+
+            // Display the map
+            const mapIframe = document.createElement('iframe');
+            mapIframe.src = `file://${result.map_html}`;
+            mapIframe.style.width = '100%';
+            mapIframe.style.height = '500px';
+            mapResults.appendChild(mapIframe);
+        });
+    </script>
+</body>
+</html>
+
